@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Purity — Color</title>
+<meta name="description" content="Purity is a color grading company in the Bay Area.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   quiet, confident, all about the image
+  IDEA    a monitor in a dark grading suite: the picture fills the frame, everything else gets out of the way
+  PICTURE the color reel, full screen
+  COLOUR and TYPE  white on picture, black menu, one burgundy accent (the cursor); Hanken Grotesk + a marker hand
+  LAYOUT  logo top left, high-five top right, quote bottom left, same padding from every edge
+*/
+
+/* ===== EASY SETTINGS ===== */
+:root{
+  --edge: clamp(20px, 2.6vw, 40px);   /* space between the content and the window edge */
+  --white: #ffffff;
+  --burgundy: #7d0f22;                /* cursor colour */
+  --black: #000000;
+}
+/* ========================= */
+
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--black);color:var(--white);color-scheme:dark}
+body{font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+
+/* The red hand cursor (desktop only; touch screens have no cursor) */
+html, a, button{
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg stroke='%23fff' stroke-width='5' stroke-linecap='round' fill='%23fff'%3E%3Cline x1='11' y1='16' x2='11' y2='6.5'/%3E%3Cline x1='15' y1='15' x2='15' y2='4'/%3E%3Cline x1='19' y1='15' x2='19' y2='5'/%3E%3Cline x1='23' y1='16' x2='23' y2='8.5'/%3E%3Cline x1='10.5' y1='21' x2='6' y2='15.5'/%3E%3Crect x='9.2' y='13' width='15.6' height='15' rx='6' stroke-width='1.4'/%3E%3C/g%3E%3Cg stroke='%237d0f22' stroke-width='3.6' stroke-linecap='round' fill='%237d0f22'%3E%3Cline x1='11' y1='16' x2='11' y2='6.5'/%3E%3Cline x1='15' y1='15' x2='15' y2='4'/%3E%3Cline x1='19' y1='15' x2='19' y2='5'/%3E%3Cline x1='23' y1='16' x2='23' y2='8.5'/%3E%3Cline x1='10.5' y1='21' x2='6' y2='15.5'/%3E%3Crect x='9.2' y='13' width='15.6' height='15' rx='6' stroke='none'/%3E%3C/g%3E%3C/svg%3E") 15 3, pointer;
+}
+
+/* ----- Full-screen reel ----- */
+.stage{position:fixed;inset:0;overflow:hidden;background:#050608}
+/* Stand-in picture, shown until reel.mp4 is added */
+.stage::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(40% 50% at 30% 40%, rgba(214,132,62,.55), transparent 70%),
+    radial-gradient(45% 55% at 72% 62%, rgba(24,92,104,.65), transparent 70%),
+    radial-gradient(60% 60% at 50% 110%, rgba(125,15,34,.45), transparent 70%),
+    #07090b;
+  filter:blur(30px);
+  animation:drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.stage video.on{opacity:1}
+/* soft shade so white type always reads over bright footage */
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.45))}
+
+/* ----- Corners ----- */
+.corner{position:fixed;z-index:20;
+  top:calc(var(--edge) + env(safe-area-inset-top));}
+.logo{left:calc(var(--edge) + env(safe-area-inset-left));display:block;color:var(--white);line-height:0}
+.logo svg{height:clamp(22px,2.2vw,30px);width:auto}
+
+.five{right:calc(var(--edge) + env(safe-area-inset-right));
+  display:flex;align-items:center;gap:10px;
+  background:none;border:0;padding:6px;margin:-6px;color:var(--white);
+  font:inherit;min-height:44px}
+.five .word{font-family:"Permanent Marker","Comic Sans MS",cursive;font-size:clamp(15px,1.25vw,19px);
+  transform:rotate(-6deg);display:inline-block;letter-spacing:.01em}
+.five svg{width:clamp(28px,2.4vw,34px);height:auto;transform-origin:50% 90%;transition:transform .25s ease}
+.five:hover svg,.five:focus-visible svg{animation:wave .7s ease-in-out}
+@keyframes wave{25%{transform:rotate(-16deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-8deg)}}
+.five:focus-visible,.menu a:focus-visible,.logo:focus-visible{outline:2px solid var(--white);outline-offset:4px;border-radius:4px}
+
+/* ----- Quote ----- */
+.quote{position:fixed;z-index:10;margin:0;
+  left:calc(var(--edge) + env(safe-area-inset-left));
+  bottom:calc(var(--edge) + env(safe-area-inset-bottom));
+  max-width:min(30ch, calc(100vw - 2*var(--edge)));
+  font-size:clamp(18px,1.8vw,26px);line-height:1.25;font-weight:500;text-wrap:balance;
+  text-shadow:0 1px 18px rgba(0,0,0,.35)}
+
+/* ----- Black menu ----- */
+.menu{position:fixed;inset:0;z-index:15;background:var(--black);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--edge) + 60px) var(--edge);
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.menu nav{display:flex;flex-direction:column;gap:clamp(4px,1vw,10px)}
+.menu nav a{color:var(--white);text-decoration:none;font-weight:500;
+  font-size:clamp(40px,7vw,96px);line-height:1.05;width:fit-content;
+  transform:translateY(14px);opacity:0;transition:transform .5s ease,opacity .5s ease,color .2s}
+.menu.open nav a{transform:none;opacity:1}
+.menu.open nav a:nth-child(2){transition-delay:.06s}
+.menu nav a:hover{color:rgba(255,255,255,.55)}
+.menu .mail{display:block;margin-top:6px;font-size:15px;color:rgba(255,255,255,.6);font-weight:400}
+.social{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(36px,6vh,64px)}
+.social a{color:var(--white);text-decoration:none;font-size:17px;min-height:44px;display:inline-flex;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.35)}
+.social a:hover{border-color:var(--white)}
+
+/* ----- Phones ----- */
+@media (max-width:600px){
+  .five .word{font-size:15px}
+  .quote{font-size:19px;max-width:22ch}
+  .menu nav a{font-size:clamp(44px,13vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage::before{animation:none}
+  .five:hover svg,.five:focus-visible svg{animation:none}
+  .menu,.menu nav a{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== REEL =====
+     Put your reel in the same folder as this file, named reel.mp4
+     (H.264, 1080p, no audio track needed, ideally under 20 MB). -->
+<div class="stage" aria-hidden="true">
+  <video id="reel" autoplay muted loop playsinline preload="auto">
+    <source src="reel.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- ===== LOGO (temporary) ===== -->
+<a class="logo corner" href="/" aria-label="Purity home">
+  <svg viewBox="0 0 132 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="15" cy="15" r="13" stroke="currentColor" stroke-width="2"/>
+    <circle cx="15" cy="15" r="6" fill="currentColor"/>
+    <text x="38" y="22.5" fill="currentColor" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="0.5">purity</text>
+  </svg>
+</a>
+
+<!-- ===== HIGH FIVE (opens the menu) ===== -->
+<button class="five corner" id="five" aria-expanded="false" aria-controls="menu">
+  <span class="word" id="fiveWord">High five!</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="3.6" stroke-linecap="round" fill="currentColor">
+      <line x1="11" y1="16" x2="11" y2="6.5"/><line x1="15" y1="15" x2="15" y2="4"/>
+      <line x1="19" y1="15" x2="19" y2="5"/><line x1="23" y1="16" x2="23" y2="8.5"/>
+      <line x1="10.5" y1="21" x2="6" y2="15.5"/>
+      <rect x="9.2" y="13" width="15.6" height="15" rx="6" stroke="none"/>
+    </g>
+  </svg>
+</button>
+
+<!-- ===== QUOTE ===== -->
+<p class="quote">Color for images that mean something.</p>
+
+<!-- ===== MENU ===== -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="mailto:hello@purity.color">Contact</a>
+  </nav>
+  <span class="mail">hello@purity.color</span>
+  <div class="social">
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</div>
+
+<script>
+{
+  const five = document.getElementById('five');
+  const word = document.getElementById('fiveWord');
+  const menu = document.getElementById('menu');
+  const reel = document.getElementById('reel');
+
+  const setOpen = (open) => {
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    five.setAttribute('aria-expanded', String(open));
+    word.textContent = open ? 'Close' : 'High five!';
+  };
+  five.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+
+  // Fade the reel in once it plays; if there's no reel yet, the stand-in picture stays.
+  reel.addEventListener('playing', () => reel.classList.add('on'));
+  const src = reel.querySelector('source');
+  if (src) src.addEventListener('error', () => reel.remove());
+}
+</script>
+</body>
+</html>
