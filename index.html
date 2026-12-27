@@ -82,6 +82,11 @@ a,button{cursor:pointer}
 body.panel-open .bottom .big:not(.active), body.panel-open .top .big.cta:not(.active){opacity:.45}
 body.panel-open .big.active{opacity:1}
 
+/* Gallery: stills stacked full width, scroll to see more */
+.panel.gallery{justify-content:flex-start}
+.frames{display:grid;gap:clamp(12px,2vw,28px);width:100%;max-width:1400px;margin:0 auto}
+.frames img{display:block;width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 2*(var(--big) + var(--edge)*3));margin:0 auto;background:#0b0b0b}
+
 @media (max-width:600px){
   :root{--big:clamp(26px,8.4vw,40px)}
   .bottom{gap:10px}
@@ -138,10 +143,8 @@ body.panel-open .big.active{opacity:1}
 </section>
 
 <!-- ===== GALLERY ===== -->
-<section class="panel" id="gallery" aria-hidden="true">
-  <div class="inner">
-    <h2>Gallery coming soon.</h2>
-  </div>
+<section class="panel gallery" id="gallery" aria-hidden="true">
+  <div class="frames" id="frames"></div>
 </section>
 
 <!-- ===== CONTACT ===== -->
@@ -158,6 +161,17 @@ body.panel-open .big.active{opacity:1}
 
 <script>
 {
+  /* ===== GALLERY LIST =====
+     To add a still: upload it to the gallery folder on GitHub,
+     then add its exact file name to this list, in the order you want. */
+  const GALLERY = [
+    'mmag 01.jpg',
+    'mmag 02.jpg',
+    'mmag 03.jpg',
+  ];
+  document.getElementById('frames').innerHTML = GALLERY.map(f =>
+    `<img src="gallery/${encodeURIComponent(f)}" alt="" loading="lazy" decoding="async">`).join('');
+
   const buttons = [...document.querySelectorAll('[data-panel]')];
   const panels = [...document.querySelectorAll('.panel')];
   const reel = document.getElementById('reel');
