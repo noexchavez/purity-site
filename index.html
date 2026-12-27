@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Purity — Color</title>
-<meta name="description" content="Purity is a color grading company in the Bay Area.">
+<title>Purity Color — San Francisco color grading</title>
+<meta name="description" content="Purity Color is a color grading company in the San Francisco Bay Area, founded by Noe Chavez.">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /*
-  VOICE   quiet, confident, all about the image
-  IDEA    a monitor in a dark grading suite: the picture fills the frame, everything else gets out of the way
+  VOICE   bold, few words, the picture does the talking
+  IDEA    a monitor in a grading suite with big labels in its four corners
   PICTURE the color reel, full screen
-  COLOUR and TYPE  white on picture, black menu, Hanken Grotesk
-  LAYOUT  logo top left, menu top right, quote bottom left, same padding from every edge
+  COLOUR and TYPE  white type on the reel, black panels; heavy grotesk, tight spacing
+  LAYOUT  Purity Color top left, Contact top right, About / Services / Gallery along the bottom
 */
 
 /* ===== EASY SETTINGS ===== */
 :root{
-  --edge: clamp(20px, 2.6vw, 40px);   /* space between the content and the window edge */
+  --edge: clamp(14px, 1.6vw, 28px);           /* space from the window edge */
+  --big: clamp(30px, 4.7vw, 76px);            /* size of the corner links */
   --white: #ffffff;
   --black: #000000;
 }
@@ -28,78 +29,66 @@
 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--black);color:var(--white);color-scheme:dark}
-body{font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
-
-a, button{cursor:pointer}
+body{font:16px/1.5 "Inter Tight","Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+a,button{cursor:pointer}
 
 /* ----- Full-screen reel ----- */
 .stage{position:fixed;inset:0;overflow:hidden;background:#050608}
-/* Stand-in picture, shown until reel.mp4 is added */
-.stage::before{
+.stage::before{ /* stand-in picture until reel.mp4 loads */
   content:"";position:absolute;inset:-20%;
   background:
     radial-gradient(40% 50% at 30% 40%, rgba(214,132,62,.55), transparent 70%),
     radial-gradient(45% 55% at 72% 62%, rgba(24,92,104,.65), transparent 70%),
     radial-gradient(60% 60% at 50% 110%, rgba(125,15,34,.45), transparent 70%),
     #07090b;
-  filter:blur(30px);
-  animation:drift 22s ease-in-out infinite alternate;
-}
+  filter:blur(30px);animation:drift 22s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 .stage video.on{opacity:1}
-/* soft shade so white type always reads over bright footage */
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.45))}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 20%,transparent 75%,rgba(0,0,0,.32))}
 
-/* ----- Corners ----- */
-.corner{position:fixed;z-index:20;
-  top:calc(var(--edge) + env(safe-area-inset-top));}
-.logo{left:calc(var(--edge) + env(safe-area-inset-left));display:block;color:var(--white);line-height:0}
-.logo svg{height:clamp(22px,2.2vw,30px);width:auto}
+/* ----- Big corner links ----- */
+.big{font-size:var(--big);font-weight:700;letter-spacing:-0.01em;line-height:1;
+  color:var(--white);text-decoration:none;background:none;border:0;padding:0;font-family:inherit;
+  transition:opacity .2s}
+.big:hover{opacity:.6}
+.big:focus-visible{outline:2px solid var(--white);outline-offset:6px;border-radius:4px}
 
-.five{right:calc(var(--edge) + env(safe-area-inset-right));
-  display:flex;align-items:center;gap:10px;
-  background:none;border:0;padding:6px;margin:-6px;color:var(--white);
-  font:inherit;min-height:44px}
-/* Top-right menu button. Your artwork will replace the word "Menu" here. */
-.five .word{font-size:clamp(15px,1.2vw,18px);font-weight:500}
-.five:focus-visible,.menu a:focus-visible,.logo:focus-visible{outline:2px solid var(--white);outline-offset:4px;border-radius:4px}
+.top,.bottom{position:fixed;z-index:20;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding-left:calc(var(--edge) + env(safe-area-inset-left));
+  padding-right:calc(var(--edge) + env(safe-area-inset-right))}
+.top{top:calc(var(--edge) + env(safe-area-inset-top))}
+.bottom{bottom:calc(var(--edge) + env(safe-area-inset-bottom))}
 
-/* ----- Quote ----- */
-.quote{position:fixed;z-index:10;margin:0;
-  left:calc(var(--edge) + env(safe-area-inset-left));
-  bottom:calc(var(--edge) + env(safe-area-inset-bottom));
-  max-width:min(30ch, calc(100vw - 2*var(--edge)));
-  font-size:clamp(18px,1.8vw,26px);line-height:1.25;font-weight:500;text-wrap:balance;
-  text-shadow:0 1px 18px rgba(0,0,0,.35)}
-
-/* ----- Black menu ----- */
-.menu{position:fixed;inset:0;z-index:15;background:var(--black);
+/* ----- Black panels (About, Services, Gallery, Contact) ----- */
+.panel{position:fixed;inset:0;z-index:15;background:var(--black);overflow-y:auto;
+  padding:calc(var(--big) + var(--edge)*3) var(--edge) calc(var(--big) + var(--edge)*3);
   display:flex;flex-direction:column;justify-content:center;
-  padding:calc(var(--edge) + 60px) var(--edge);
   opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.menu.open{opacity:1;visibility:visible;transition:opacity .35s ease}
-.intro{max-width:680px;transform:translateY(14px);opacity:0;transition:transform .5s ease,opacity .5s ease}
-.menu.open .intro{transform:none;opacity:1}
-.intro p{margin:0 0 .9em;max-width:560px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:rgba(255,255,255,.78)}
-.intro .lead{max-width:none;font-size:clamp(28px,2.8vw,40px);line-height:1.12;font-weight:500;color:var(--white);text-wrap:balance}
-.intro .clients{color:var(--white)}
-.menu .mail{display:inline-block;width:fit-content;margin-top:clamp(20px,3vh,32px);font-size:18px;color:var(--white);text-decoration:none;min-height:44px;line-height:44px;border-bottom:1px solid rgba(255,255,255,.35)}
-.menu .mail:hover{border-color:var(--white)}
-.social{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(36px,6vh,64px)}
-.social a{color:var(--white);text-decoration:none;font-size:17px;min-height:44px;display:inline-flex;align-items:center;
-  border-bottom:1px solid rgba(255,255,255,.35)}
-.social a:hover{border-color:var(--white)}
+.panel.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.panel .inner{max-width:760px}
+.panel h2{margin:0 0 .6em;font-size:clamp(26px,2.8vw,40px);line-height:1.12;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.panel p{margin:0 0 .9em;max-width:560px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:rgba(255,255,255,.75)}
+.panel p.strong{color:var(--white)}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li{font-size:clamp(22px,2.2vw,32px);font-weight:500;letter-spacing:-0.02em;line-height:1.3;padding:.2em 0}
+.panel .note{font-size:14px;color:rgba(255,255,255,.45);margin-top:1.5em}
+.line{display:inline-block;width:fit-content;color:var(--white);text-decoration:none;font-size:clamp(18px,1.6vw,22px);
+  min-height:44px;line-height:44px;border-bottom:1px solid rgba(255,255,255,.35)}
+.line:hover{border-color:var(--white)}
+.social{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:24px}
 
-/* ----- Phones ----- */
+/* While a panel is open, the active link stays bright and the others dim */
+body.panel-open .bottom .big:not(.active), body.panel-open .top .big.cta:not(.active){opacity:.45}
+body.panel-open .big.active{opacity:1}
+
 @media (max-width:600px){
-  .quote{font-size:19px;max-width:22ch}
-  .intro .lead{font-size:26px}
-  .intro p{font-size:17px}
+  :root{--big:clamp(26px,8.4vw,40px)}
+  .bottom{gap:10px}
 }
 @media (prefers-reduced-motion:reduce){
   .stage::before{animation:none}
-  .menu,.intro{transition:none}
+  .panel{transition:none}
 }
 </style>
 </head>
@@ -107,62 +96,86 @@ a, button{cursor:pointer}
 
 <!-- ===== REEL =====
      Put your reel in the same folder as this file, named reel.mp4
-     (H.264, 1080p, no audio track needed, ideally under 20 MB). -->
+     (H.264, 1080p, no audio, under 25 MB). -->
 <div class="stage" aria-hidden="true">
   <video id="reel" autoplay muted loop playsinline preload="auto">
     <source src="reel.mp4" type="video/mp4">
   </video>
 </div>
 
-<!-- ===== LOGO (temporary) ===== -->
-<a class="logo corner" href="/" aria-label="Purity home">
-  <svg viewBox="0 0 132 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="15" cy="15" r="13" stroke="currentColor" stroke-width="2"/>
-    <circle cx="15" cy="15" r="6" fill="currentColor"/>
-    <text x="38" y="22.5" fill="currentColor" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="0.5">purity</text>
-  </svg>
-</a>
+<!-- ===== TOP: home (left) and contact (right) ===== -->
+<nav class="top" aria-label="Top">
+  <a class="big" href="/" id="home">Purity Color</a>
+  <button class="big cta" data-panel="contact">Contact</button>
+</nav>
 
-<!-- ===== MENU BUTTON (top right) ===== -->
-<button class="five corner" id="five" aria-expanded="false" aria-controls="menu">
-  <span class="word" id="fiveWord">Menu</span>
-</button>
+<!-- ===== BOTTOM LINKS ===== -->
+<nav class="bottom" aria-label="Main">
+  <button class="big" data-panel="about">About</button>
+  <button class="big" data-panel="services">Services</button>
+  <button class="big" data-panel="gallery">Gallery</button>
+</nav>
 
-<!-- ===== QUOTE ===== -->
-<p class="quote">San Francisco color grading</p>
-
-<!-- ===== MENU ===== -->
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="intro">
-    <!-- ===== INTRO TEXT (edit freely) ===== -->
-    <p class="lead">Purity is a color grading company in the San Francisco Bay Area, founded by Noe Chavez.</p>
+<!-- ===== ABOUT (edit text freely) ===== -->
+<section class="panel" id="about" aria-hidden="true">
+  <div class="inner">
+    <h2>Purity Color is a color grading company in the San Francisco Bay Area, founded by Noe Chavez.</h2>
     <p>After nearly two decades behind the camera, Noe started Purity to give filmmakers and brands a place where color serves the story.</p>
-    <p class="clients">Clients include Apple, Google, Nike and Adidas.</p>
+    <p class="strong">Clients include Apple, Google, Nike and Adidas.</p>
   </div>
-  <a class="mail" href="mailto:hello@purity.color">hello@purity.color</a>
-  <div class="social">
-    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+</section>
+
+<!-- ===== SERVICES (draft list, edit freely) ===== -->
+<section class="panel" id="services" aria-hidden="true">
+  <div class="inner">
+    <ul>
+      <li>Color grading for commercials, film and documentary</li>
+      <li>Look development and show LUTs</li>
+      <li>Remote and in-person sessions</li>
+    </ul>
+    <p class="note">Draft list, to be finalized.</p>
   </div>
-</div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="panel" id="gallery" aria-hidden="true">
+  <div class="inner">
+    <h2>Gallery coming soon.</h2>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="panel" id="contact" aria-hidden="true">
+  <div class="inner">
+    <h2>Let's talk about your next project.</h2>
+    <a class="line" href="mailto:hello@purity.color">hello@purity.color</a>
+    <div class="social">
+      <a class="line" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      <a class="line" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
 
 <script>
 {
-  const five = document.getElementById('five');
-  const word = document.getElementById('fiveWord');
-  const menu = document.getElementById('menu');
+  const buttons = [...document.querySelectorAll('[data-panel]')];
+  const panels = [...document.querySelectorAll('.panel')];
   const reel = document.getElementById('reel');
+  let current = null;
 
-  const setOpen = (open) => {
-    menu.classList.toggle('open', open);
-    menu.setAttribute('aria-hidden', String(!open));
-    five.setAttribute('aria-expanded', String(open));
-    word.textContent = open ? 'Close' : 'Menu';
+  const show = (id) => {
+    current = id;
+    panels.forEach(p => { const on = p.id === id; p.classList.toggle('open', on); p.setAttribute('aria-hidden', String(!on)); });
+    buttons.forEach(b => { const on = b.dataset.panel === id; b.classList.toggle('active', on); b.setAttribute('aria-expanded', String(on)); });
+    document.body.classList.toggle('panel-open', !!id);
   };
-  five.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 
-  // Fade the reel in once it plays; if there's no reel yet, the stand-in picture stays.
+  // Click a link to open its panel; click it again to close.
+  buttons.forEach(b => b.addEventListener('click', () => show(current === b.dataset.panel ? null : b.dataset.panel)));
+  // "Purity Color" closes any panel and goes home.
+  document.getElementById('home').addEventListener('click', (e) => { if (current) { e.preventDefault(); show(null); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') show(null); });
+
   reel.addEventListener('playing', () => reel.classList.add('on'));
   const src = reel.querySelector('source');
   if (src) src.addEventListener('error', () => reel.remove());
